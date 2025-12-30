@@ -1,0 +1,37 @@
+package com.example.PersonalBlog;
+
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+import java.util.Optional;
+
+@Service
+public class ArticleService{
+
+    FileSystemArticleRepository repository = new FileSystemArticleRepository();
+
+
+    public List<Article> findAll() {
+        return repository.findAll();
+    }
+
+    public Optional<Article> findById(String id) {
+        return repository.findById(id);
+    }
+
+    public void save(Article article) {
+
+        int lastId = repository.getLastId() + 1;
+        article.setId(String.valueOf(lastId));
+
+        if (article.getPublishedAt() == null) {
+            article.setPublishedAt();
+        }
+        repository.save(article);
+    }
+
+    public void deleteById(String id) {
+
+        repository.deleteById(id);
+    }
+}
