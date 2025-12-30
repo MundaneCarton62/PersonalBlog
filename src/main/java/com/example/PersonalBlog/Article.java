@@ -29,6 +29,27 @@ public class Article {
     public void setId(String id) {
         this.id = id;
     }
+
+    @SuppressWarnings("unused")
+    public String getTitle() {
+        return title;
+    }
+
+    @SuppressWarnings("unused")
+    public void setTitle(String title) {
+        this.title = title;
+    }
+
+    @SuppressWarnings("unused")
+    public String getContent() {
+        return content;
+    }
+
+    @SuppressWarnings("unused")
+    public void setContent(String content) {
+        this.content = content;
+    }
+
     public LocalDate getPublishedAt() {
         return publishedAt;
     }

@@ -99,7 +99,7 @@ public class FileSystemArticleRepository implements ArticleRepository{
         }
 
         File[] files = directory.listFiles(
-                file -> file.isFile() && file.getName().endsWith("\\d+\\.json"));
+                file -> file.isFile() && file.getName().matches("\\d+\\.json"));
 
         if (files == null || files.length == 0) {
             return 0;
