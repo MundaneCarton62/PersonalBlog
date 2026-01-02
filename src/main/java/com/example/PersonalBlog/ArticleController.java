@@ -10,23 +10,23 @@ import java.util.Optional;
 public class ArticleController {
     ArticleService service = new ArticleService();
 
-    @PostMapping("/articles")
+    @PostMapping("/api/articles")
     public String saveArticle(@RequestBody Article article){
         service.save(article);
         return "Article Saved";
     }
 
-    @GetMapping("/articles")
+    @GetMapping("/api/articles")
     public List<Article> listArticles(){
         return service.findAll();
     }
 
-    @GetMapping("/articles/{id}")
+    @GetMapping("/api/articles/{id}")
     public Optional<Article> findArticle(@PathVariable String id){
         return service.findById(id);
     }
 
-    @DeleteMapping("/articles/{id}")
+    @DeleteMapping("/api/articles/{id}")
     public void deleteArticle(@PathVariable String id){
         service.deleteById(id);
     }

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Home Page</title>
+
+    <style>
+        table {
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 5px 30px; /* top/bottom | left/right */
+        }
+    </style>
+</head>
+<body>
+<h1>Personal Blog</h1>
+
+<table>
+    <tr th:each="a : ${articles}">
+        <td>
+            <a th:href="@{/article/{id}(id=${a.id})}"
+               th:text="${a.title}"></a>
+        </td>
+        <td th:text="${#temporals.format(a.publishedAt, 'MMM dd yyyy')}"></td>
+
+    </tr>
+</table>
+
+</body>
+</html>
