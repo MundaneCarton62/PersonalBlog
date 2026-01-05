@@ -9,7 +9,7 @@ import java.io.IOException;
 import java.util.*;
 import java.util.stream.Collectors;
 
-public class FileSystemArticleRepository implements ArticleRepository{
+public class FileSystemArticleRepository implements ArticleRepository {
 
     private final ObjectMapper objectMapper = new ObjectMapper()
             .registerModule(new JavaTimeModule())
@@ -19,7 +19,7 @@ public class FileSystemArticleRepository implements ArticleRepository{
     @Override
     public List<Article> findAll() {
 
-        if (!directory.exists() ) {
+        if (!directory.exists()) {
             throw new RuntimeException("Could not find data/articles directory");
         }
 
@@ -28,11 +28,11 @@ public class FileSystemArticleRepository implements ArticleRepository{
 
         List<Article> articles = new ArrayList<>();
 
-        if(files!= null){
-            for (File file : files){
+        if (files != null) {
+            for (File file : files) {
                 try {
                     articles.add(objectMapper.readValue(file, Article.class));
-                } catch (IOException e){
+                } catch (IOException e) {
                     e.printStackTrace();
                 }
             }
@@ -54,8 +54,8 @@ public class FileSystemArticleRepository implements ArticleRepository{
 
         Article foundArticle = null;
         try {
-            foundArticle = objectMapper.readValue(file,Article.class);
-        } catch (IOException e){
+            foundArticle = objectMapper.readValue(file, Article.class);
+        } catch (IOException e) {
             e.printStackTrace();
         }
 
@@ -69,12 +69,12 @@ public class FileSystemArticleRepository implements ArticleRepository{
             throw new RuntimeException("Could not create data/articles directory");
         }
 
-        String filename = article.getId()+ ".json";
-        File file= new File(directory, filename);
+        String filename = article.getId() + ".json";
+        File file = new File(directory, filename);
 
         try {
             objectMapper.writeValue(file, article);
-        }catch (IOException e){
+        } catch (IOException e) {
             throw new RuntimeException("Failed to save article", e);
         }
     }
@@ -94,7 +94,7 @@ public class FileSystemArticleRepository implements ArticleRepository{
 
     public int getLastId() {
 
-        if (!directory.exists() ) {
+        if (!directory.exists()) {
             return 0;
         }
 
@@ -106,9 +106,29 @@ public class FileSystemArticleRepository implements ArticleRepository{
         }
 
         return Arrays.stream(files)
-                .map(file -> file.getName().replace(".json",""))
+                .map(file -> file.getName().replace(".json", ""))
                 .mapToInt(Integer::parseInt)
                 .max()
                 .orElse(0);
+    }
+
+    public void updateArticle(String id, String newTitle, String newContent) {
+
+        File file = new File(directory, id + ".json");
+        if (!file.exists()) {
+            return;
+        }
+
+
+        try {
+            Article foundArticle = objectMapper.readValue(file, Article.class);
+            foundArticle.title = newTitle;
+            foundArticle.content = newContent;
+
+            objectMapper.writeValue(file, foundArticle);
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 }

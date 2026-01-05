@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin</title>
+
+    <style>
+        table {
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 2px 20px; /* top/bottom | left/right */
+        }
+    </style>
+</head>
+
+<body>
+<h1>Personal Blog</h1>
+
+<a th:href="@{/admin/new}">+ Add</a>
+
+<table>
+    <tr th:each="a : ${articles}">
+        <td>
+            <a th:href="@{/article/{id}(id=${a.id})}"
+               th:text="${a.title}"></a>
+        </td>
+
+        <td>
+            <a th:href="@{/admin/edit/{id}(id=${a.id})}">Edit</a>
+        </td>
+
+        <td>
+            <a th:href="@{/admin/delete/{id}(id=${a.id})}"
+               onclick="return confirm('Delete this article?')">
+                Delete
+            </a>
+        </td>
+
+    </tr>
+</table>
+
+</body>
+</html>

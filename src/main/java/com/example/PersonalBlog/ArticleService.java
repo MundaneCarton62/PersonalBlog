@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.Optional;
 
 @Service
-public class ArticleService{
+public class ArticleService {
 
     FileSystemArticleRepository repository = new FileSystemArticleRepository();
 
@@ -33,5 +33,10 @@ public class ArticleService{
     public void deleteById(String id) {
 
         repository.deleteById(id);
+    }
+
+    public void updateArticle(String id, String title, String content) {
+
+        repository.updateArticle(id, title, content);
     }
 }
