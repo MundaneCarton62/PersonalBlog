@@ -1,5 +1,7 @@
-package com.example.PersonalBlog;
+package com.example.PersonalBlog.service;
 
+import com.example.PersonalBlog.model.Article;
+import com.example.PersonalBlog.repository.ArticleRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -8,7 +10,11 @@ import java.util.Optional;
 @Service
 public class ArticleService {
 
-    FileSystemArticleRepository repository = new FileSystemArticleRepository();
+    private final ArticleRepository repository;
+
+    public ArticleService(ArticleRepository repository) {
+        this.repository = repository;
+    }
 
 
     public List<Article> findAll() {

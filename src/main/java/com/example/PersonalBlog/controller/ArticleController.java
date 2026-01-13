@@ -1,5 +1,8 @@
-package com.example.PersonalBlog;
+package com.example.PersonalBlog.controller;
 
+import com.example.PersonalBlog.model.Article;
+import com.example.PersonalBlog.service.ArticleService;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -8,7 +11,9 @@ import java.util.Optional;
 @RestController
 @SuppressWarnings("unused")
 public class ArticleController {
-    ArticleService service = new ArticleService();
+
+    @Autowired
+    ArticleService service;
 
     @PostMapping("/api/articles")
     public String saveArticle(@RequestBody Article article){

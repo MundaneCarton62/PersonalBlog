@@ -1,20 +1,38 @@
-package com.example.PersonalBlog;
+package com.example.PersonalBlog.repository;
 
+import com.example.PersonalBlog.model.Article;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Repository;
 
 import java.io.File;
 import java.io.IOException;
 import java.util.*;
 import java.util.stream.Collectors;
 
+@Repository
 public class FileSystemArticleRepository implements ArticleRepository {
 
     private final ObjectMapper objectMapper = new ObjectMapper()
             .registerModule(new JavaTimeModule())
             .enable(SerializationFeature.INDENT_OUTPUT);
-    private final File directory = new File("data/articles/");
+
+    private final File directory;
+
+    private static final Logger log =
+            LoggerFactory.getLogger(FileSystemArticleRepository.class);
+
+
+    public FileSystemArticleRepository(
+            @Value("${blog.storage.path}") String path){
+
+        this.directory = new File(path);
+    }
+
 
     @Override
     public List<Article> findAll() {
@@ -122,8 +140,8 @@ public class FileSystemArticleRepository implements ArticleRepository {
 
         try {
             Article foundArticle = objectMapper.readValue(file, Article.class);
-            foundArticle.title = newTitle;
-            foundArticle.content = newContent;
+            foundArticle.setTitle(newTitle);
+            foundArticle.setContent(newContent);
 
             objectMapper.writeValue(file, foundArticle);
 
@@ -131,4 +149,16 @@ public class FileSystemArticleRepository implements ArticleRepository {
             e.printStackTrace();
         }
     }
+
+    public void deleteAll() {
+        File[] files = directory.listFiles(f -> f.isFile() && f.getName().endsWith(".json"));
+        if (files != null) {
+            for (File file : files) {
+                if (!file.delete()) {
+                    log.warn("Failed to delete article file: {}", file.getAbsolutePath());
+                }
+            }
+        }
+    }
+
 }

@@ -7,7 +7,7 @@
 <body>
 <h1>New Article</h1>
 
-<form method="post" action="/new">
+<form method="post" th:action="@{/admin/new}">
     <input type="text" name="title" size="50" placeholder="Title"/>
     <br>
     <textarea name="content" cols="62.5" rows="20" placeholder="Content"></textarea>

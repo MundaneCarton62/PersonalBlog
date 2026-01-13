@@ -1,4 +1,4 @@
-package com.example.PersonalBlog;
+package com.example.PersonalBlog.model;
 
 import java.time.LocalDate;
 
@@ -9,7 +9,6 @@ public class Article {
     String content;
     LocalDate publishedAt;
 
-    FileSystemArticleRepository repository = new FileSystemArticleRepository();
 
     @SuppressWarnings("unused")
     public Article(){
@@ -17,7 +16,6 @@ public class Article {
 
     @SuppressWarnings("unused")
     public Article(String title, String content) {
-        this.id = String.valueOf(repository.getLastId() + 1);
         this.title = title;
         this.content = content;
         this.publishedAt = LocalDate.now();

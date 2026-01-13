@@ -7,7 +7,7 @@
 <body>
 <h1>Update Article</h1>
 
-<form method="post" action="/edit">
+<form method="post" th:action="@{/admin/edit}">
     <input type="hidden" name="id" th:value="${article.id}"/>
 
     <input type="text" name="title" size="50" th:value="${article.title}" placeholder="Title"/>

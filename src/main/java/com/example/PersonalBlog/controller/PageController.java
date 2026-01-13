@@ -1,14 +1,23 @@
-package com.example.PersonalBlog;
+package com.example.PersonalBlog.controller;
 
+import com.example.PersonalBlog.model.Article;
+import com.example.PersonalBlog.service.ArticleService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 
 @Controller
 @SuppressWarnings("unused")
 public class PageController {
-    ArticleService service = new ArticleService();
+
+    @Autowired
+    ArticleService service;
 
     @GetMapping("/")
     @SuppressWarnings("unused")
@@ -36,8 +45,11 @@ public class PageController {
 
 
 
-    //Admin Section
+    /////////////////////////////////////////////////Admin Section/////////////////////////////////////////////////
+
+
     @GetMapping("/admin")
+    @PreAuthorize("hasRole('ADMIN')")
     @SuppressWarnings("unused")
     public String showArticle(Model model) {
         model.addAttribute("articles", service.findAll());
@@ -45,11 +57,13 @@ public class PageController {
     }
 
     @GetMapping("/admin/new")
+    @PreAuthorize("hasRole('ADMIN')")
     @SuppressWarnings("unused")
     public String newArticleForm(){
         return "new";
     }
-    @PostMapping("/new")
+    @PostMapping("/admin/new")
+    @PreAuthorize("hasRole('ADMIN')")
     @SuppressWarnings("unused")
     public String newArticle(@RequestParam String title,
                              @RequestParam String content){
@@ -63,6 +77,7 @@ public class PageController {
 
 
     @GetMapping("/admin/edit/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
     @SuppressWarnings("unused")
     public String editArticle(@PathVariable String id, Model model) {
         Article article = service.findById(id).orElseThrow();
@@ -70,7 +85,8 @@ public class PageController {
         return "edit";
     }
 
-    @PostMapping("/edit")
+    @PostMapping("/admin/edit")
+    @PreAuthorize("hasRole('ADMIN')")
     @SuppressWarnings("unused")
     public String editArticle(@RequestParam String id,
                               @RequestParam String title,
@@ -84,11 +100,11 @@ public class PageController {
     }
 
     @GetMapping("/admin/delete/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
     @SuppressWarnings("unused")
     public String deleteArticle (@PathVariable  String id){
 
         service.deleteById(id);
         return "redirect:/admin";
     }
-
 }

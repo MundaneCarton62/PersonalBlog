@@ -1,5 +1,7 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
     <meta charset="UTF-8">
     <title th:text="${article.title}">Article</title>
@@ -14,6 +16,10 @@
 <p th:text="${article.content}"></p>
 <hr>
 <a href="/home">← Back to articles</a>
+
+<span sec:authorize="hasRole('ADMIN')">
+    | <a href="/admin">Back to admin dashboard</a>
+</span>
 
 </body>
 </html>
